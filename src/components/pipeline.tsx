@@ -1,5 +1,5 @@
 "use client";
-import { Download, Plus } from "lucide-react";
+import { Download, Plus, Upload } from "lucide-react";
 import { useMemo, useState } from "react";
 import { STAGE_LABEL, stagesFor } from "@/lib/domain";
 import { countdown, day, downloadCsv, hoursUntil, isoDay, money, toDate, urgency, words } from "@/lib/format";
@@ -7,6 +7,7 @@ import { supabase, type Row, type Tables } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 import { useData, type Stage } from "./data";
 import { Fields } from "./fields";
+import { LeadImport } from "./lead-import";
 import { Button } from "./ui/button";
 import { Card, CardTitle } from "./ui/card";
 import { Input, Select } from "./ui/input";
@@ -24,6 +25,7 @@ export function Pipeline() {
   const [table, setTable] = useState(false);
   const [dead, setDead] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [importing, setImporting] = useState(false);
   const [drag, setDrag] = useState<Row<"deals">>();
   const shown = useMemo(() => {
     const t = q.trim().toLowerCase();
@@ -43,6 +45,7 @@ export function Pipeline() {
       {me.role === "admin" && <Kpis />}
       <div className="flex flex-wrap items-center gap-2">
         {me.role === "admin" && <Button size="sm" onClick={() => setAdding(!adding)}><Plus />Add lead</Button>}
+        {me.role === "admin" && <Button size="sm" variant="outline" onClick={() => setImporting(!importing)}><Upload />Import</Button>}
         <Input aria-label="Search deals" placeholder="Search address or county" className="h-9 w-56" value={q} onChange={(e) => setQ(e.target.value)} />
         <Select aria-label="Asset class" className="h-9 w-40" value={asset} onChange={(e) => setAsset(e.target.value)}><option value="">All assets</option>{ASSETS.map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}</Select>
         <Select aria-label="Exit strategy" className="h-9 w-40" value={exit} onChange={(e) => setExit(e.target.value)}><option value="">All exits</option>{EXITS.map((a) => <option key={a} value={a}>{words(a)}</option>)}</Select>
@@ -50,6 +53,7 @@ export function Pipeline() {
         <Button size="sm" variant="outline" aria-pressed={dead} onClick={() => setDead(!dead)}>{dead ? "Show active" : "Show dead"}</Button>
         <Button size="sm" variant="outline" disabled={!shown.length} onClick={exportCsv}><Download />Export</Button>
       </div>
+      {importing && <LeadImport done={() => setImporting(false)} />}
       {adding && <AddLead done={() => setAdding(false)} />}
       {table || dead ? (
         <div className="overflow-x-auto rounded-lg border bg-card">
@@ -98,7 +102,7 @@ export function Pipeline() {
           })}
         </div>
       )}
-      {!deals.length && <p className="text-sm text-muted-foreground">{me.role === "admin" ? "No deals yet. Add your first lead to start." : "Deals appear here once they go under contract."}</p>}
+      {!deals.length && <p className="text-sm text-muted-foreground">{me.role === "admin" ? "No deals yet. Add your first lead or import a file." : "Deals appear here once they go under contract."}</p>}
     </div>
   );
 }

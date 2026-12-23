@@ -15,6 +15,7 @@ Three seats: admin (acquisitions), dispo, tc. One Supabase database, live on eve
 - `src/lib/use-live-table.ts`: live reads.
 - `src/components/fields.tsx`: every edit form. Saves only changed fields and warns before replacing a teammate's change.
 - `src/components/data.tsx`: shared deals, prices, people and the stage move.
+- `src/lib/lead-import.ts`: column matching, stage mapping and duplicate rules for the lead import (`src/components/lead-import.tsx`).
 - `src/lib/use-presence.ts`: who has a deal open.
 - `public/config.js`: database URL and publishable key for hosted copies. Never the secret key.
 - Handoff gates, checklist creation and notifications are triggers in the workflow migration.
