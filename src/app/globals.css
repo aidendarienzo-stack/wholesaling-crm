@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted); --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive); --color-success: var(--success);
+  --color-border: var(--border); --color-input: var(--border); --color-ring: var(--primary);
+}
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f5f7f6, #101614); --foreground: light-dark(#17211d, #e6edea);
+  --card: light-dark(#ffffff, #18201d); --primary: light-dark(#0f5e49, #58c3a0);
+  --primary-foreground: light-dark(#ffffff, #0b1613);
+  --muted: light-dark(#e9eeec, #222c28); --muted-foreground: light-dark(#56645e, #9baaa4);
+  --destructive: light-dark(#b3261e, #f2928b); --success: light-dark(#15803d, #6fd694);
+  --border: light-dark(#d6dedb, #2d3a35);
+}
+@layer base {
+  *, ::before, ::after { border-color: var(--border); }
+  button, select, [type="checkbox"] { cursor: pointer; }
+}
+@theme inline { --color-warning: var(--warning); }
+:root { --warning: light-dark(#a15c00, #f0b45c); }
+body { background: var(--background); color: var(--foreground); }
