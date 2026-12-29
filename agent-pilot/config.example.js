@@ -1,0 +1,1 @@
+window.CRM_CONFIG={url:"https://YOUR-PROJECT.supabase.co",key:"YOUR-PUBLISHABLE-KEY",owner:"OWNER-EMAIL"};
